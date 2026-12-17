@@ -54,17 +54,7 @@ Pega cada clave en su campo y pulsa **Save**. Octus comprueba que funcione y la 
 
 ## Cómo funciona
 
-```mermaid
-flowchart LR
-  V["Micrófono"] --> S["Soniox or local Whisper<br/>voz a texto"]
-  S --> L{"Ruta más simple"}
-  L -->|"nombre de app, jugada"| W["Windows<br/>UI Automation + input"]
-  L -->|"comando corto"| J["Jev<br/>elige un comando"]
-  J --> W
-  L -->|"petición abierta"| A["Claude Code or Codex<br/>paso a paso"]
-  A --> G["Control de seguridad"]
-  G --> W
-```
+![Cómo llega una petición a Windows: directamente, por Jev, o por Claude Code o Codex y un control de seguridad](docs/images/how-it-works.es.png)
 
 Cada petición va por la ruta más barata que pueda resolverla entera. El modelo grande solo se usa cuando no basta con algo más simple.
 

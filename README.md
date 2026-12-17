@@ -54,17 +54,7 @@ Paste each key in its field and press **Save**. Octus checks that it works and e
 
 ## How it works
 
-```mermaid
-flowchart LR
-  V["Microphone"] --> S["Soniox or local Whisper<br/>speech to text"]
-  S --> L{"Simplest route"}
-  L -->|"app name, chess move"| W["Windows<br/>UI Automation + input"]
-  L -->|"short command"| J["Jev<br/>picks one command"]
-  J --> W
-  L -->|"open request"| A["Claude Code or Codex<br/>one step at a time"]
-  A --> G["Safety check"]
-  G --> W
-```
+![How a spoken request reaches Windows: directly, through Jev, or through Claude Code or Codex and a safety check](docs/images/how-it-works.png)
 
 Each request takes the cheapest route that can handle all of it. The large model is only used when nothing simpler fits.
 
