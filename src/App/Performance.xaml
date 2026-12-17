@@ -1,0 +1,62 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel>
+    <Grid Margin="0,0,0,13">
+      <StackPanel>
+        <TextBlock FontSize="25" FontWeight="SemiBold" Text="Performance"/>
+        <TextBlock x:Name="Scope" Style="{StaticResource Muted}" Margin="0,4,0,0" Text="Soniox and Jev in File Explorer"/>
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <RadioButton x:Name="LiveOnly" IsChecked="True" Content="Live commands"/>
+        <RadioButton x:Name="AllRuns" Margin="0,8,0,8" Content="All activity"/>
+      </StackPanel>
+    </Grid>
+    <Border Style="{StaticResource Panel}" Padding="24,16">
+      <StackPanel>
+        <UniformGrid Rows="1">
+          <StackPanel>
+            <TextBlock Text="Median to action" Style="{StaticResource Section}"/>
+            <TextBlock x:Name="P50" Text="—" Foreground="{StaticResource Accent}" Style="{StaticResource Metric}"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="95th percentile" Style="{StaticResource Section}"/>
+            <TextBlock x:Name="P95" Text="—" Style="{StaticResource Metric}"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="Within 500 ms" Style="{StaticResource Section}"/>
+            <TextBlock x:Name="Hits" Text="—" Style="{StaticResource Metric}"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="Confirmed" Style="{StaticResource Section}"/>
+            <TextBlock x:Name="Success" Text="—" Style="{StaticResource Metric}"/>
+          </StackPanel>
+        </UniformGrid>
+        <Border Background="#FFF1E9" CornerRadius="9" Padding="15,11" Margin="0,14,0,0">
+          <TextBlock x:Name="Gate" Foreground="#8A3410" FontSize="13" TextWrapping="Wrap"/>
+        </Border>
+      </StackPanel>
+    </Border>
+    <Grid Margin="0,17,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="17"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Panel}" Padding="24,17">
+        <StackPanel>
+          <TextBlock Text="Stage timings" Style="{StaticResource Heading}"/>
+          <TextBlock Style="{StaticResource Muted}" Text="Median across measured runs" Margin="0,5,0,15"/>
+          <StackPanel x:Name="Timings"/>
+          <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,13,0,0" Text="Timing starts at the end of the last word. Stages can overlap. A negative time means the action began before speech ended."/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="24,17">
+        <StackPanel>
+          <TextBlock Text="Reliability" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
+          <StackPanel x:Name="Reliability"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <DockPanel LastChildFill="False" Margin="2,10,0,0">
+      <TextBlock x:Name="Count" Style="{StaticResource Muted}" Text="Samples are stored on this PC."/>
+      <Button x:Name="OpenLogs" Style="{StaticResource Link}" DockPanel.Dock="Right" Content="Open metrics folder  ↗"/>
+    </DockPanel>
+  </StackPanel>
+</ScrollViewer>

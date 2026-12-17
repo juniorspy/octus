@@ -1,0 +1,24 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Octus status"
+        Background="Transparent" WindowStyle="None" AllowsTransparency="True" ShowActivated="False"
+        Focusable="False" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" FontFamily="Segoe UI"
+        WindowStartupLocation="Manual" UseLayoutRounding="True">
+  <Grid IsHitTestVisible="False">
+    <Canvas>
+      <Border x:Name="Ring" Visibility="Collapsed" CornerRadius="8" BorderThickness="3" BorderBrush="#FF6A2B" Background="#11FF6A2B">
+        <Border.Effect><DropShadowEffect BlurRadius="6" Opacity="0.55" ShadowDepth="0" Color="#40190C"/></Border.Effect>
+      </Border>
+    </Canvas>
+    <Border x:Name="Toast" Width="500" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            CornerRadius="16" Background="#FA2B140C" BorderThickness="1" BorderBrush="#6E4433" Padding="18,13" Margin="0,0,0,25">
+      <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="4" Opacity="0.22"/></Border.Effect>
+      <DockPanel>
+        <Image Source="{StaticResource Logo}" Width="42" Height="42" Margin="0,0,14,0" VerticalAlignment="Center"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="Action" Text="Listening" FontWeight="SemiBold" Foreground="{StaticResource Zapote}" FontSize="13"/>
+          <TextBlock x:Name="Transcript" Text="Speak now" FontSize="16" TextWrapping="Wrap" MaxHeight="67" Foreground="White" Margin="0,3,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

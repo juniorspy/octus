@@ -1,0 +1,68 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Octus practice" Width="585" Height="675" MinWidth="465" MinHeight="490"
+        Background="{StaticResource Paper}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI"
+        FontSize="14" UseLayoutRounding="True" WindowStartupLocation="CenterOwner">
+  <Grid Margin="23">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel>
+      <DockPanel LastChildFill="False">
+        <TextBlock Text="Practice folder" FontSize="24" FontWeight="SemiBold"/>
+        <Border DockPanel.Dock="Right" CornerRadius="9" Background="#FFEDE3" Padding="11,4">
+          <TextBlock Text="Sample items" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+        </Border>
+      </DockPanel>
+      <TextBlock x:Name="PracticeHint" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,5,0,15"
+          Text="Try F8 or type a command below. This list has no access to your files."/>
+    </StackPanel>
+    <Border Grid.Row="1" CornerRadius="8" Background="White" BorderBrush="#E8D8CE" BorderThickness="1" Padding="12,9" Margin="0,0,0,12">
+      <DockPanel>
+        <TextBlock Style="{StaticResource Symbol}" Text="&#xE721;" Margin="0,0,10,0" FontSize="15"/>
+        <Grid>
+          <TextBlock x:Name="SearchPrompt" IsHitTestVisible="False" Style="{StaticResource Muted}" Text="Search sample items"/>
+          <TextBox x:Name="Search" AutomationProperties.Name="Search" BorderThickness="0" Background="Transparent" MaxLength="150"/>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="2" Background="White" CornerRadius="11" Padding="8" BorderBrush="{StaticResource Line}" BorderThickness="1">
+      <ListBox x:Name="Files" AutomationProperties.Name="Files" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               VirtualizingStackPanel.IsVirtualizing="False" HorizontalContentAlignment="Stretch">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <DockPanel Margin="10,9">
+              <Path Data="M1,4 L8,4 10,6 21,6 21,18 1,18 Z" Fill="#F2C260" Stroke="#BA8B34" StrokeThickness="1.1" VerticalAlignment="Center" Margin="0,0,11,0"/>
+              <TextBlock Text="{Binding}" Foreground="{StaticResource Ink}"/>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="AutomationProperties.Name" Value="{Binding}"/>
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Border x:Name="Row" CornerRadius="6" Background="Transparent"><ContentPresenter/></Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#FDF5F0"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#FFDDCB"/></Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ListBox.ItemContainerStyle>
+      </ListBox>
+    </Border>
+    <StackPanel Grid.Row="3" Margin="0,14,0,0">
+      <DockPanel>
+        <Button x:Name="RunText" Style="{StaticResource Primary}" DockPanel.Dock="Right" Margin="10,0,0,0" Content="Try it" IsDefault="True" MinWidth="82"/>
+        <Border CornerRadius="8" Background="White" BorderBrush="#E8D8CE" BorderThickness="1" Padding="12,9">
+          <TextBox x:Name="Phrase" AutomationProperties.Name="Practice command" BorderThickness="0" Text="Select Downloads" MaxLength="500"/>
+        </Border>
+      </DockPanel>
+      <TextBlock x:Name="Result" Style="{StaticResource Muted}" Margin="2,11,0,0" TextWrapping="Wrap" Text="Commands use Jev through OpenRouter."/>
+    </StackPanel>
+  </Grid>
+</Window>

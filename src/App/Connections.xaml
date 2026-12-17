@@ -1,0 +1,88 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel>
+    <DockPanel LastChildFill="False" Margin="0,0,0,17">
+      <TextBlock FontSize="25" FontWeight="SemiBold" Text="Connections"/>
+      <Button DockPanel.Dock="Right" x:Name="Recheck" Style="{StaticResource Secondary}" Content="Check connections"/>
+    </DockPanel>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.02*"/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Panel}">
+        <StackPanel>
+          <TextBlock Text="Assistant" Style="{StaticResource Heading}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+            <RadioButton x:Name="Claude" GroupName="Assistant" IsChecked="True" Content="Claude Code"/>
+            <RadioButton x:Name="Codex" GroupName="Assistant" Content="Codex"/>
+          </StackPanel>
+          <TextBlock x:Name="PlanStatus" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+          <Button x:Name="CodexLogin" Content="Sign in with ChatGPT" Style="{StaticResource Secondary}" HorizontalAlignment="Left" Margin="0,8,0,4" Visibility="Collapsed"/>
+          <CheckBox x:Name="ClaudeKey" IsChecked="False" Margin="0,8,0,2" Content="Use an Anthropic API key, billed by use"/>
+          <StackPanel x:Name="AnthropicEntry" Margin="0,8,0,4" Visibility="Collapsed">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" x:Name="AnthropicSave" Style="{StaticResource Primary}" Content="Save" Margin="8,0,0,0" AutomationProperties.Name="Save Anthropic key"/>
+              <PasswordBox x:Name="AnthropicKey" Height="37" Padding="9,0" VerticalContentAlignment="Center" FontSize="14" MaxLength="512"
+                           BorderBrush="#CFAF9F" Foreground="{StaticResource Ink}" AutomationProperties.Name="Anthropic API key"/>
+            </DockPanel>
+            <Button x:Name="AnthropicGet" Style="{StaticResource Link}" Content="Get an Anthropic key" HorizontalAlignment="Left" Margin="-8,3,0,0"/>
+          </StackPanel>
+          <Button x:Name="AnthropicChange" Style="{StaticResource Link}" Content="Change key" HorizontalAlignment="Left" Margin="-8,2,0,0" Visibility="Collapsed" AutomationProperties.Name="Change Anthropic key"/>
+          <TextBlock x:Name="AssistantDetails" Style="{StaticResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+          <Separator Margin="0,12" Background="{StaticResource Line}"/>
+          <TextBlock Text="Speech recognition" Style="{StaticResource Heading}"/>
+          <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+            <RadioButton x:Name="Soniox" IsChecked="True" Content="Soniox"/>
+            <RadioButton x:Name="LocalSpeech" Content="Local Whisper"/>
+          </StackPanel>
+          <TextBlock Style="{StaticResource Muted}" x:Name="SpeechStatus" TextWrapping="Wrap" Margin="0,2,0,0"/>
+          <StackPanel x:Name="SonioxEntry" Margin="0,8,0,4" Visibility="Collapsed">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" x:Name="SonioxSave" Style="{StaticResource Primary}" Content="Save" Margin="8,0,0,0" AutomationProperties.Name="Save Soniox key"/>
+              <PasswordBox x:Name="SonioxKey" Height="37" Padding="9,0" VerticalContentAlignment="Center" FontSize="14" MaxLength="512"
+                           BorderBrush="#CFAF9F" Foreground="{StaticResource Ink}" AutomationProperties.Name="Soniox API key"/>
+            </DockPanel>
+            <Button x:Name="SonioxGet" Style="{StaticResource Link}" Content="Get a Soniox key" HorizontalAlignment="Left" Margin="-8,3,0,0"/>
+          </StackPanel>
+          <Button x:Name="SonioxChange" Style="{StaticResource Link}" Content="Change key" HorizontalAlignment="Left" Margin="-8,2,0,0" Visibility="Collapsed" AutomationProperties.Name="Change Soniox key"/>
+          <Separator Margin="0,12" Background="{StaticResource Line}"/>
+          <TextBlock Text="OpenRouter (Jev 1.14)" Style="{StaticResource Heading}"/>
+          <TextBlock x:Name="JevStatus" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,7,0,0" TextWrapping="Wrap"/>
+          <StackPanel x:Name="OpenRouterEntry" Margin="0,8,0,4" Visibility="Collapsed">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" x:Name="OpenRouterSave" Style="{StaticResource Primary}" Content="Save" Margin="8,0,0,0" AutomationProperties.Name="Save OpenRouter key"/>
+              <PasswordBox x:Name="OpenRouterKey" Height="37" Padding="9,0" VerticalContentAlignment="Center" FontSize="14" MaxLength="512"
+                           BorderBrush="#CFAF9F" Foreground="{StaticResource Ink}" AutomationProperties.Name="OpenRouter API key"/>
+            </DockPanel>
+            <Button x:Name="OpenRouterGet" Style="{StaticResource Link}" Content="Get an OpenRouter key" HorizontalAlignment="Left" Margin="-8,3,0,0"/>
+          </StackPanel>
+          <Button x:Name="OpenRouterChange" Style="{StaticResource Link}" Content="Change key" HorizontalAlignment="Left" Margin="-8,2,0,0" Visibility="Collapsed" AutomationProperties.Name="Change OpenRouter key"/>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap" Text="OpenRouter receives speech transcripts and, for File Explorer, a short list of controls. Jev can handle simple commands like “Open Paint” without using your Claude or Codex allowance."/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Panel}">
+        <StackPanel>
+          <TextBlock Text="Controls" Style="{StaticResource Heading}" Margin="0,0,0,5"/>
+          <CheckBox x:Name="HandsFree" IsChecked="True" Content="Hands-free listening. A pause ends the request"/>
+          <CheckBox x:Name="Continuous" IsChecked="True" Content="Keep one Soniox stream open. Most reliable"/>
+          <CheckBox x:Name="OpenRequests" IsChecked="True" Content="Open requests in any app"/>
+          <CheckBox x:Name="Pictures" IsChecked="True" Content="Share window pictures. Needed to draw"/>
+          <CheckBox x:Name="Speculate" IsChecked="True" Content="Preview reversible scrolls and selections"/>
+          <CheckBox x:Name="Ocr" IsChecked="True" Content="Use local OCR when labels are missing"/>
+          <CheckBox x:Name="Planning" IsChecked="True" Content="Plan multi-step tasks"/>
+          <CheckBox x:Name="Remember" IsChecked="True" Content="Remember successful tasks on this PC"/>
+          <Separator Margin="0,11" Background="{StaticResource Line}"/>
+          <TextBlock Text="Confirmations" Style="{StaticResource Heading}" Margin="0,0,0,5"/>
+          <CheckBox x:Name="SkipPrompts" IsChecked="False" Content="Do everything without asking me"/>
+          <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Text="No countdowns or confirmation buttons, also for sending, buying and deleting. A misheard phrase can do something you can’t undo."/>
+          <Separator Margin="0,11" Background="{StaticResource Line}"/>
+          <TextBlock Text="File changes" Style="{StaticResource Heading}" Margin="0,0,0,5"/>
+          <CheckBox x:Name="Edits" Content="Allow changes for this session"/>
+          <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Text="Applies to File Explorer. Creating a folder shows a countdown. Deleting requires confirmation, unless confirmations are off. This switch resets when you quit."/>
+          <Border Background="#FBF3EE" Padding="13" CornerRadius="9" Margin="0,15,0,0">
+            <TextBlock TextWrapping="Wrap" Style="{StaticResource Muted}" Text="Move the mouse or press a key to interrupt. Double-tap Esc to pause. Say “stop” or “detente” to stop. In hands-free mode, F8 mutes the microphone."/>
+          </Border>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,14,2,0" Text="Checks look for local keys and the selected assistant’s sign-in. Keys saved here are encrypted for this Windows account."/>
+  </StackPanel>
+</ScrollViewer>
