@@ -4,7 +4,9 @@
 Voice control in English and Spanish, with the Claude Code or Codex you already use.</p>
 <p align="center"><a href="README.es.md">Español</a> · <a href="../../releases/latest">Download</a> · <a href="docs/GUIDE.md">Full guide</a></p>
 
-![Octus dashboard](docs/images/control.png)
+[![Octus draws a cat on a bicycle in Paint, then adds a purple top hat](docs/images/demo.gif)](docs/octus-demo.mp4)
+
+<p align="center"><sub>Real drawing by Octus with Claude Code. Requests were typed for this recording, waits are cut and the first drawing plays at 2×.</sub></p>
 
 ## What you can say
 

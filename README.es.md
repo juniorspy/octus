@@ -4,7 +4,9 @@
 Control por voz en español e inglés, con el Claude Code o Codex que ya usas.</p>
 <p align="center"><a href="README.md">English</a> · <a href="../../releases/latest">Descargar</a> · <a href="docs/GUIDE.md">Guía completa (en inglés)</a></p>
 
-![Panel de Octus](docs/images/control.png)
+[![Octus dibuja un gato en bicicleta en Paint y luego le pone un sombrero morado](docs/images/demo.gif)](docs/octus-demo.mp4)
+
+<p align="center"><sub>Dibujo real de Octus con Claude Code. En esta grabación las peticiones se escribieron, se cortaron las esperas y el primer dibujo va a 2×.</sub></p>
 
 ## Qué puedes decir
 
